@@ -1,0 +1,66 @@
+.section {
+  background: var(--paper);
+}
+
+.photos {
+  overflow: hidden;
+  padding-bottom: clamp(16px, 2vw, 32px);
+}
+
+.strips {
+  display: grid;
+  gap: clamp(14px, 1.8vw, 28px);
+  margin-top: clamp(56px, 6vw, 96px);
+}
+
+.strip {
+  min-width: 0;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: glide 45s linear infinite;
+}
+
+.reverse {
+  animation-direction: reverse;
+}
+
+.strip:hover .track {
+  animation-play-state: paused;
+}
+
+.track ul {
+  display: flex;
+  list-style: none;
+}
+
+.track li {
+  width: clamp(220px, 23vw, 360px);
+  margin-right: clamp(14px, 1.8vw, 28px);
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+@keyframes glide {
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+@media (max-width: 700px) {
+  .video {
+    border-radius: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+
+  .strip {
+    overflow-x: auto;
+  }
+}

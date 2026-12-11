@@ -1,0 +1,50 @@
+.section {
+  padding: 98px 0;
+  background: url("/images/backgrounds/testimonials.jpg") center / cover
+    no-repeat;
+  text-align: center;
+}
+
+.title {
+  padding: 0 var(--col);
+  font-size: 64px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 20px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding: 0 calc(var(--col) - 15px);
+}
+
+@media (max-width: 770px) {
+  .section {
+    padding: 39.5px 0;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .column {
+    gap: 13px;
+    padding: 0 var(--col);
+  }
+}
+
+@media (max-width: 700px) {
+  .label {
+    font-size: 40px;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+}

@@ -1,0 +1,55 @@
+.section {
+  padding: clamp(52px, 5.6vw, 92px) clamp(20px, 4.2vw, 64px) clamp(8px, 1vw, 16px);
+  overflow-x: clip;
+  background: var(--paper);
+  color: var(--coal);
+  font-family: var(--font-barlow), sans-serif;
+  text-align: center;
+}
+
+.section h2 {
+  max-width: 17em;
+  margin: 0 auto;
+  font-size: clamp(34px, 4vw, 60px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+.section mark {
+  position: relative;
+  padding: 0 0.12em;
+  border-radius: 0.1em;
+  background: linear-gradient(transparent 14%, #fde36b 14% 94%, transparent 94%);
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.video {
+  max-width: 820px;
+  margin: clamp(30px, 3vw, 48px) auto 0;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(32, 33, 36, 0.09);
+}
+
+/* Sized in em so it grows and shrinks with the title */
+.arrow {
+  position: absolute;
+  top: 0.36em;
+  left: calc(100% + 0.12em);
+  width: 1.5em;
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 1060px) {
+  .arrow {
+    display: none;
+  }
+}

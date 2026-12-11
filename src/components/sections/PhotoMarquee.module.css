@@ -1,0 +1,95 @@
+.section {
+  --photo: clamp(230px, 25vw, 420px);
+  padding: clamp(28px, 3vw, 48px) 0;
+  overflow: hidden;
+  background: var(--coal);
+  color: var(--bone);
+  font-family: var(--font-barlow), sans-serif;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide 45s linear infinite;
+}
+
+.reverse {
+  animation-direction: reverse;
+}
+
+.row:hover .track {
+  animation-play-state: paused;
+}
+
+.track ul {
+  display: flex;
+  list-style: none;
+}
+
+.track li {
+  position: relative;
+  width: var(--photo);
+  margin-right: 14px;
+}
+
+.track p {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 9px;
+  background: var(--coal);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Keeps the shorter row filling wide screens */
+.row ul:has(li:nth-child(4):last-child) li {
+  width: calc(var(--photo) * 1.12);
+}
+
+.middle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: clamp(20px, 2.2vw, 36px) clamp(20px, 4.2vw, 64px);
+}
+
+.middle h2 {
+  font-family: var(--font-league), sans-serif;
+  font-size: clamp(76px, 12vw, 240px);
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+
+.middle p {
+  margin-top: 10px;
+  font-size: 16px;
+  text-align: center;
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 900px) {
+  .middle {
+    display: block;
+  }
+
+  .middle div {
+    margin-top: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+
+  .row {
+    overflow-x: auto;
+  }
+}

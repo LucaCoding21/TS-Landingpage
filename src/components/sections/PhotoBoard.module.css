@@ -1,0 +1,108 @@
+.section {
+  padding: clamp(48px, 5vw, 88px) clamp(12px, 3vw, 48px);
+  overflow: hidden;
+  background:
+    linear-gradient(#15110d, #15110d66 18%, #15110d66 80%, #15110d),
+    url("/images/men/wall.jpg") center / cover;
+  color: var(--bone);
+  font-family: var(--font-barlow), sans-serif;
+  text-align: center;
+}
+
+.section h2,
+.next {
+  font-family: var(--font-league), sans-serif;
+  font-size: clamp(58px, 7.6vw, 140px);
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.board {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 1500px;
+  margin: clamp(28px, 2.6vw, 44px) auto 0;
+  list-style: none;
+}
+
+.board li {
+  width: 20.4%;
+  margin: 0 -0.5% clamp(12px, 1.2vw, 22px);
+  padding: clamp(7px, 0.7vw, 12px) clamp(7px, 0.7vw, 12px) 0;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  color: var(--coal);
+  transition: transform 0.2s ease-out;
+}
+
+.board p {
+  padding: clamp(6px, 0.6vw, 10px) 0 clamp(8px, 0.8vw, 13px);
+  font-size: clamp(16px, 1.25vw, 21px);
+  font-weight: 600;
+}
+
+.board li:nth-child(1) {
+  transform: rotate(-3deg);
+}
+
+.board li:nth-child(2) {
+  transform: rotate(1.8deg) translateY(10px);
+}
+
+.board li:nth-child(3) {
+  transform: rotate(-1.2deg);
+}
+
+.board li:nth-child(4) {
+  transform: rotate(2.6deg) translateY(12px);
+}
+
+.board li:nth-child(5) {
+  transform: rotate(-2deg);
+}
+
+.board li:nth-child(6) {
+  transform: rotate(2.4deg) translateY(12px);
+}
+
+.board li:nth-child(7) {
+  transform: rotate(-2.6deg);
+}
+
+.board li:nth-child(8) {
+  transform: rotate(1.4deg) translateY(10px);
+}
+
+.board li:nth-child(9) {
+  transform: rotate(-1.6deg);
+}
+
+.board li:hover {
+  z-index: 2;
+  transform: scale(1.12);
+}
+
+.action {
+  margin-top: clamp(44px, 4vw, 70px);
+}
+
+.next {
+  margin-bottom: 18px;
+}
+
+.note {
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+@media (max-width: 800px) {
+  .board li {
+    width: 51%;
+    margin: 0 -1% 14px;
+  }
+
+  .board li:first-child {
+    width: 84%;
+  }
+}

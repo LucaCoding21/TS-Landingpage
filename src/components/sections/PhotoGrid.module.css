@@ -1,0 +1,59 @@
+.section {
+  padding: clamp(56px, 6vw, 104px) clamp(20px, 4.2vw, 64px);
+  background: var(--bone);
+  color: var(--coal);
+  font-family: var(--font-barlow), sans-serif;
+}
+
+.section h2 {
+  font-family: var(--font-league), sans-serif;
+  font-size: clamp(58px, 8.2vw, 150px);
+  line-height: 0.92;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.section h2 span {
+  display: block;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(24px, 2.4vw, 40px) clamp(16px, 1.6vw, 28px);
+  margin-top: clamp(28px, 3vw, 52px);
+  list-style: none;
+}
+
+.grid p {
+  margin-top: 8px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.action {
+  margin-top: clamp(36px, 3.6vw, 60px);
+  text-align: center;
+}
+
+.action p {
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+@media (max-width: 700px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 12px;
+  }
+
+  /* Nine photos: the first one goes full width */
+  .grid li:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .grid p {
+    margin-top: 4px;
+    font-size: 17px;
+  }
+}

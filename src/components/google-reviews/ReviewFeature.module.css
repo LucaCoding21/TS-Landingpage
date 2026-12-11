@@ -1,0 +1,87 @@
+.section {
+  padding: 8px clamp(20px, 4.2vw, 64px) clamp(56px, 7.4vw, 120px);
+  background: #fff;
+  color: var(--coal);
+  font-family: var(--font-barlow), sans-serif;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: clamp(28px, 4vw, 64px);
+  max-width: 1480px;
+  margin: 0 auto;
+}
+
+.big {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: clamp(26px, 2.9vw, 48px);
+  border-radius: 14px;
+  background: var(--amber);
+}
+
+.big span {
+  color: var(--coal);
+  font-size: 21px;
+}
+
+.big blockquote {
+  margin: 20px 0 28px;
+  font-size: clamp(24px, 2.2vw, 36px);
+  font-weight: 600;
+  line-height: 1.28;
+}
+
+.big figcaption {
+  margin-top: auto;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.small {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 2.9vw, 48px) clamp(24px, 2.6vw, 44px);
+  align-items: start;
+  list-style: none;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+}
+
+.small blockquote {
+  margin: 12px 0;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.small p {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.section blockquote::before {
+  content: "“";
+}
+
+.section blockquote::after {
+  content: "”";
+}
+
+@media (max-width: 900px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .small {
+    grid-template-columns: 1fr;
+  }
+}

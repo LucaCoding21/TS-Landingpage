@@ -1,0 +1,12 @@
+/* The main video with its headline, and the training clips. Desktop shows
+   the video first; phones show the clips first, right under the hero. */
+.videos {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 980px) {
+  .videos {
+    flex-direction: column-reverse;
+  }
+}

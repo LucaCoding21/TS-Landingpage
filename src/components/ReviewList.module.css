@@ -1,0 +1,48 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 8px 12px;
+  border-bottom: 1px solid #d8d8d8;
+  background: #fff;
+}
+
+.nav a,
+.label a {
+  flex: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: #111;
+  font: 500 15px/1.2 var(--font-barlow), sans-serif;
+  text-decoration: none;
+}
+
+.nav a:hover,
+.label a:hover {
+  background: #ececec;
+}
+
+.option {
+  scroll-margin-top: 49px;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 12px 6px 24px;
+  background: #fff;
+  font: 400 15px/1.3 var(--font-barlow), sans-serif;
+}
+
+.label b {
+  margin-right: 8px;
+}
+
+.label a {
+  text-decoration: underline;
+}

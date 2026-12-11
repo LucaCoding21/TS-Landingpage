@@ -1,0 +1,64 @@
+.section {
+  padding: clamp(56px, 8vw, 128px) clamp(20px, 4.2vw, 64px);
+  background: #fff;
+}
+
+/* 16:9 video next to a near-square photo grid, so both end up the same height */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.645fr) minmax(0, 1fr);
+  gap: clamp(28px, 3.2vw, 56px);
+  align-items: center;
+  max-width: 1480px;
+  margin: 0 auto;
+}
+
+.video {
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 20px 56px rgba(21, 17, 13, 0.2);
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(8px, 0.8vw, 14px);
+  list-style: none;
+}
+
+.photos li {
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding: 48px 0 56px;
+  }
+
+  .row {
+    display: block;
+  }
+
+  .video {
+    margin: 0 20px;
+    border-radius: 10px;
+  }
+
+  /* Swipe sideways */
+  .photos {
+    display: flex;
+    gap: 14px;
+    margin-top: 40px;
+    padding: 0 20px;
+    overflow-x: auto;
+    scroll-padding: 20px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .photos li {
+    flex: 0 0 min(72vw, 340px);
+    scroll-snap-align: start;
+  }
+}

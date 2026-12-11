@@ -1,0 +1,31 @@
+.button {
+  padding: 19px 40px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--amber);
+  color: var(--coal);
+  font: 700 21px/1.2 var(--font-barlow), sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.button:hover {
+  background: #ffc04d;
+}
+
+.dark {
+  background: var(--coal);
+  color: var(--bone);
+}
+
+.dark:hover {
+  background: #3a3128;
+}
+
+@media (max-width: 600px) {
+  .button {
+    width: 100%;
+    padding-inline: 16px;
+  }
+}

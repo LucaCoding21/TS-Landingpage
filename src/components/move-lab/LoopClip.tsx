@@ -1,0 +1,27 @@
+"use client";
+
+import LazyVideo from "./LazyVideo";
+
+/* A silent training clip that only loads and plays while it's on screen.
+   Phones get the smaller copy in /videos/move/sm. The small first frame
+   shows right away, so a card never slides in blank. */
+export default function LoopClip({
+  name,
+  active = true,
+  onEnded,
+}: {
+  name: string;
+  active?: boolean;
+  /* Plays once and calls this, instead of looping */
+  onEnded?: () => void;
+}) {
+  return (
+    <LazyVideo
+      file={`/videos/move/${name}`}
+      phoneFile={`/videos/move/sm/${name}`}
+      poster={`/videos/move/sm/${name}.jpg`}
+      active={active}
+      onEnded={onEnded}
+    />
+  );
+}

@@ -1,0 +1,114 @@
+.section {
+  background: var(--coal);
+  color: var(--bone);
+  font-family: var(--font-barlow), sans-serif;
+}
+
+.section ol {
+  list-style: none;
+}
+
+/* Each step sticks to the top while the next one slides over it */
+.panel {
+  position: sticky;
+  top: 0;
+  height: max(600px, min(92svh, 900px));
+  overflow: hidden;
+  border-top: 1px solid #f4efe633;
+  background: var(--coal);
+}
+
+.media {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 56%;
+}
+
+.media video {
+  filter: saturate(0.6) brightness(0.8) contrast(1.05);
+}
+
+.media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, #15110d 0%, #15110d99 22%, #15110d00 58%);
+}
+
+.copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: clamp(28px, 2.8vw, 48px) clamp(20px, 4vw, 64px) clamp(32px, 3.2vw, 56px);
+}
+
+.kicker {
+  font-size: clamp(20px, 1.6vw, 27px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.copy h3 {
+  max-width: 5.2em;
+  font-family: var(--font-league), sans-serif;
+  font-size: clamp(92px, 15vw, 270px);
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+
+.text {
+  max-width: 24em;
+  margin-top: clamp(16px, 1.6vw, 28px);
+  font-size: clamp(19px, 1.6vw, 27px);
+  line-height: 1.38;
+}
+
+.end {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: clamp(28px, 2.6vw, 46px) clamp(20px, 4vw, 64px);
+  border-top: 1px solid #f4efe633;
+  background: var(--coal);
+}
+
+.end p {
+  font-size: clamp(20px, 1.6vw, 27px);
+}
+
+.end b {
+  font-weight: 700;
+}
+
+@media (max-width: 820px) {
+  .panel {
+    height: max(520px, 78svh);
+  }
+
+  .media {
+    width: 100%;
+  }
+
+  .media::after {
+    background: linear-gradient(to top, #15110d 6%, #15110d99 40%, #15110d40 100%);
+  }
+
+  .copy h3 {
+    font-size: 23vw;
+  }
+
+  .end {
+    display: block;
+    padding-bottom: 44px;
+  }
+
+  .end button {
+    margin-top: 18px;
+  }
+}

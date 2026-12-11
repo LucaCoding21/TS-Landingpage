@@ -1,0 +1,146 @@
+.section {
+  background: var(--coal);
+  color: var(--bone);
+  font-family: var(--font-barlow), sans-serif;
+}
+
+.stage {
+  position: relative;
+}
+
+.stage h2 {
+  position: absolute;
+  z-index: 2;
+  top: 3.2vw;
+  left: 0;
+  width: 100%;
+  font-family: var(--font-league), sans-serif;
+  font-size: 15.4vw;
+  line-height: 0.86;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+}
+
+.columns li {
+  position: relative;
+  overflow: hidden;
+  height: clamp(600px, 56vw, 1000px);
+}
+
+.columns li + li {
+  border-left: 1px solid #f4efe633;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+}
+
+.media video {
+  filter: saturate(0.6) brightness(0.8) contrast(1.05);
+}
+
+/* Shade behind the headline and behind the copy */
+.columns li::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    #15110dcc 0%,
+    #15110d73 22%,
+    #15110d00 46%,
+    #15110d00 58%,
+    #15110dcc 82%,
+    #15110d 100%
+  );
+}
+
+.copy {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 0 clamp(20px, 2.6vw, 48px) clamp(26px, 2.4vw, 42px);
+}
+
+.copy h3 {
+  font-family: var(--font-league), sans-serif;
+  font-size: clamp(44px, 4.3vw, 80px);
+  line-height: 0.94;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.copy p {
+  max-width: 20em;
+  min-height: 2.8em;
+  text-wrap: balance;
+  margin-top: 8px;
+  font-size: clamp(18px, 1.4vw, 23px);
+  line-height: 1.4;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: clamp(24px, 2.2vw, 38px) clamp(20px, 2.6vw, 48px);
+  border-top: 1px solid #f4efe633;
+}
+
+.bar p {
+  font-size: clamp(20px, 1.6vw, 27px);
+}
+
+.bar b {
+  font-weight: 700;
+}
+
+@media (max-width: 820px) {
+  .stage h2 {
+    position: static;
+    padding: 44px 20px 22px;
+    font-size: 14.6vw;
+    text-align: left;
+  }
+
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  .columns li {
+    height: 104vw;
+    max-height: 560px;
+  }
+
+  .columns li + li {
+    border-top: 1px solid #f4efe633;
+    border-left: 0;
+  }
+
+  .columns li::after {
+    background: linear-gradient(#15110d00 42%, #15110dd9 80%, #15110d);
+  }
+
+  .copy p {
+    min-height: 0;
+  }
+
+  .bar {
+    display: block;
+    padding-block: 28px 44px;
+  }
+
+  .bar button {
+    margin-top: 18px;
+  }
+}

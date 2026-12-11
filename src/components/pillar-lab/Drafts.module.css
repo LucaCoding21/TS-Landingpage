@@ -1,0 +1,748 @@
+/* ---------- The words, the same in every draft ---------- */
+
+.copy {
+  min-width: 0;
+}
+
+.label {
+  color: var(--accent);
+  font-size: var(--label-size);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.title {
+  margin-top: 6px;
+  font-size: var(--head-size);
+  line-height: 1.1;
+}
+
+.text {
+  max-width: 30em;
+  margin-top: 16px;
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.cta {
+  max-width: 100%;
+  margin-top: 30px;
+  padding: 19px 36px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--cta);
+  color: var(--cta-text);
+  font: 700 clamp(19px, 1.6vw, 22px)/1.3 var(--font-barlow), sans-serif;
+  text-wrap: balance;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+.cta:hover {
+  filter: brightness(1.08);
+}
+
+.bold .label {
+  font-family: var(--font-league), sans-serif;
+  font-size: clamp(30px, 2.9vw, 40px);
+  font-weight: 400;
+}
+
+.bold .title {
+  margin-top: 2px;
+  font-family: var(--font-league), sans-serif;
+  font-size: clamp(50px, 5.4vw, 78px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.005em;
+}
+
+.bold .cta {
+  background: var(--coal);
+  color: #fff;
+}
+
+/* ---------- Picture on one side, words on the other ---------- */
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: clamp(36px, 5.4vw, 88px);
+  align-items: center;
+}
+
+.flip {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+}
+
+.flip > :first-child {
+  order: 2;
+}
+
+/* Sized from its own width (cqw), so it looks the same at any size */
+.box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 100 / 105;
+  container-type: inline-size;
+}
+
+.clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.clip img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+
+/* ---------- 1. Photo to the edge of the screen ---------- */
+
+.photo {
+  --bleed: calc(max(100vw - 1300px, 0px) / 2 + clamp(20px, 2.7vw, 35px));
+  position: relative;
+  height: clamp(420px, 43vw, 640px);
+  margin-left: calc(-1 * var(--bleed));
+  overflow: hidden;
+  border-radius: 0 24px 24px 0;
+}
+
+.flip .photo {
+  margin-right: calc(-1 * var(--bleed));
+  margin-left: 0;
+  border-radius: 24px 0 0 24px;
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+/* ---------- Video ---------- */
+
+.videoRow {
+  grid-template-columns: minmax(0, 540px) minmax(0, 1fr);
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.video {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #222;
+}
+
+/* ---------- 2. Battery ---------- */
+
+.charge::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 5px;
+  border-radius: 9px;
+  background: var(--coal);
+}
+
+.battery {
+  position: absolute;
+  bottom: 0;
+  left: 8cqw;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2cqw;
+  width: 50cqw;
+  height: 84cqw;
+  padding: 2.4cqw;
+  border: 2.2cqw solid var(--coal);
+  border-bottom-width: 5px;
+  border-radius: 9cqw 9cqw 0 0;
+  background: #fff;
+}
+
+.battery::before {
+  content: "";
+  position: absolute;
+  top: -7.6cqw;
+  left: 50%;
+  width: 18cqw;
+  height: 5.4cqw;
+  border-radius: 2.4cqw 2.4cqw 0 0;
+  background: var(--coal);
+  transform: translateX(-50%);
+}
+
+.battery i {
+  flex: 1;
+  border-radius: 2.4cqw;
+  background: linear-gradient(#ffc450, var(--amber));
+}
+
+.battery i:last-child {
+  border-radius: 4.6cqw 4.6cqw 2.4cqw 2.4cqw;
+}
+
+/* Charges up as you scroll to it. Full where that isn't supported. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .battery {
+      view-timeline: --charge;
+    }
+
+    .battery i {
+      animation: charge linear both;
+      animation-timeline: --charge;
+      animation-range: cover 18% cover 24%;
+    }
+
+    .battery i:nth-child(2) {
+      animation-range: cover 26% cover 32%;
+    }
+
+    .battery i:nth-child(3) {
+      animation-range: cover 34% cover 40%;
+    }
+
+    .battery i:nth-child(4) {
+      animation-range: cover 42% cover 48%;
+    }
+  }
+}
+
+@keyframes charge {
+  from {
+    opacity: 0.14;
+  }
+}
+
+.charge .clip img {
+  bottom: 0;
+  left: 40cqw;
+  width: 46cqw;
+}
+
+/* ---------- 2. Labels on the body ---------- */
+
+.labels::before {
+  content: "";
+  position: absolute;
+  inset: 13% 0 0;
+  border-radius: 24px;
+  background: radial-gradient(circle at 60% 40%, #ffcf6e, var(--amber) 78%);
+}
+
+.labels .clip {
+  border-radius: 0 0 24px 24px;
+}
+
+.labels .clip img {
+  top: 6cqw;
+  left: 31cqw;
+  width: 69cqw;
+}
+
+.labels svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--coal);
+  stroke-width: 1.5px;
+  overflow: visible;
+}
+
+.labels path {
+  vector-effect: non-scaling-stroke;
+}
+
+.labels circle {
+  fill: #fff;
+  stroke-width: 0.5;
+}
+
+.labels ul {
+  position: absolute;
+  top: 37.8cqw;
+  left: 4cqw;
+  display: grid;
+  gap: 5.1cqw;
+  list-style: none;
+}
+
+.labels li {
+  width: 24cqw;
+  padding: 1.5cqw 0 1.7cqw 2.2cqw;
+  border-radius: 4px;
+  background: var(--coal);
+  color: #fff;
+  font-size: 4cqw;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* ---------- 3. Something to tap ---------- */
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 70px;
+  padding: 0 clamp(14px, 2.4vw, 32px) clamp(14px, 2.4vw, 32px);
+  border-radius: 24px;
+  background: radial-gradient(circle at 50% 30%, #ffcf6e, var(--amber) 80%);
+}
+
+.coach {
+  width: clamp(230px, 24vw, 300px);
+  height: auto;
+  margin: -70px 0 -90px;
+}
+
+.balance {
+  width: auto;
+  height: clamp(340px, 34vw, 440px);
+  margin-top: -70px;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  padding: clamp(20px, 2.4vw, 30px);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 14px 34px #15110d26;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.question {
+  font-size: clamp(21px, 1.9vw, 25px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.choices {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.choices button,
+.go,
+.again {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #f3efe6;
+  color: inherit;
+  font: 700 18px/1.2 var(--font-barlow), sans-serif;
+  cursor: pointer;
+}
+
+.choices button:hover,
+.again:hover {
+  background: #e9e2d3;
+}
+
+.choices [aria-pressed="true"],
+.choices [aria-pressed="true"]:hover {
+  background: var(--coal);
+  color: #fff;
+}
+
+.choices svg {
+  flex: none;
+  width: 34px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.choices .bar {
+  fill: #e09112;
+  stroke: none;
+}
+
+.choices [aria-pressed="true"] .bar {
+  fill: #ffc04d;
+}
+
+.answer {
+  min-height: 5.4em;
+  margin-top: 18px;
+}
+
+.answer b {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.test {
+  min-height: 188px;
+  text-align: center;
+}
+
+.test .question + p {
+  margin-top: 4px;
+}
+
+.go,
+.again {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.go,
+.go:hover {
+  background: var(--coal);
+  color: #fff;
+}
+
+.count {
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.meter {
+  height: 12px;
+  margin: 12px 0;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #f3efe6;
+}
+
+.meter i {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background: var(--amber);
+  transition: width 1s linear;
+}
+
+/* ---------- 4. Big letters on a colored panel ---------- */
+
+.panel {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: clamp(520px, 46vw, 640px);
+  padding: clamp(32px, 4.4vw, 64px);
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+.panel .copy {
+  position: relative;
+}
+
+.panel .label {
+  color: inherit;
+}
+
+.panel .title {
+  margin-top: 4px;
+  font-family: var(--font-league), sans-serif;
+  font-size: clamp(76px, 12.2vw, 172px);
+  font-weight: 400;
+  line-height: 0.86;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.panel .text {
+  max-width: 25em;
+  margin-top: 20px;
+}
+
+.bright {
+  background: radial-gradient(60% 80% at 80% 50%, #ffcb62, var(--amber) 80%);
+}
+
+.bright .title {
+  max-width: 3.95em;
+}
+
+.bright .cta {
+  background: var(--coal);
+  color: #fff;
+}
+
+.runner {
+  position: absolute;
+  right: 2%;
+  bottom: 5%;
+  width: auto;
+  height: 82%;
+  transform: scaleX(-1);
+}
+
+.soft {
+  background: radial-gradient(70% 90% at 22% 60%, #ffe3a6, #fdf0d3 90%);
+}
+
+.soft .copy {
+  margin-left: 47%;
+}
+
+.soft .title {
+  font-size: clamp(76px, 10.4vw, 148px);
+}
+
+.twister {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: auto;
+  height: 94%;
+}
+
+/* ---------- 5. Morning, noon and night ---------- */
+
+.day {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 14px;
+  height: clamp(420px, 44vw, 600px);
+  list-style: none;
+}
+
+.day li {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.day li:first-child {
+  grid-row: 1 / 3;
+}
+
+.day img {
+  object-fit: cover;
+}
+
+.day li::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 84px;
+  background: linear-gradient(transparent, #0009);
+}
+
+.day b {
+  position: absolute;
+  z-index: 1;
+  bottom: 12px;
+  left: 18px;
+  color: #fff;
+  font-size: clamp(19px, 1.8vw, 24px);
+  font-weight: 700;
+}
+
+/* ---------- 5. Bend, reach, get up ---------- */
+
+.moves {
+  aspect-ratio: 100 / 82;
+  list-style: none;
+}
+
+.moves::before {
+  content: "";
+  position: absolute;
+  inset: 22% 0 0;
+  border-radius: 24px;
+  background: radial-gradient(circle at 50% 30%, #ffcf6e, var(--amber) 80%);
+}
+
+.moves img {
+  position: absolute;
+  bottom: 12cqw;
+  width: auto;
+  max-width: none;
+}
+
+.moves b {
+  position: absolute;
+  bottom: 4cqw;
+  font-size: 4.2cqw;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.bend img {
+  left: 3.5cqw;
+  height: 48cqw;
+}
+
+.bend b {
+  left: 17cqw;
+}
+
+.reach img {
+  z-index: -1;
+  left: 24.5cqw;
+  height: 62cqw;
+}
+
+.reach b {
+  left: 49.5cqw;
+}
+
+.floor img {
+  right: 2.5cqw;
+  height: 46cqw;
+}
+
+.floor b {
+  left: 81cqw;
+}
+
+.moves {
+  isolation: isolate;
+}
+
+.moves::before {
+  z-index: -2;
+}
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 860px) {
+  .row,
+  .flip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .flip > :first-child {
+    order: 0;
+  }
+
+  .cta {
+    width: 100%;
+    margin-top: 24px;
+    padding: 18px 16px;
+  }
+
+  .videoRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photo,
+  .flip .photo {
+    height: 72vw;
+    max-height: 460px;
+    margin: 0;
+    border-radius: 18px;
+  }
+
+  .box {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .day {
+    height: 96vw;
+    max-height: 520px;
+    gap: 10px;
+  }
+
+  .choices button {
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 6px;
+    font-size: 17px;
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    padding: 30px 22px 0;
+    border-radius: 22px;
+  }
+
+  .panel .copy {
+    width: 100%;
+    margin: 0;
+  }
+
+  .panel .title {
+    max-width: none;
+    font-size: min(19.4vw, 130px);
+  }
+
+  .runner,
+  .twister {
+    position: static;
+    order: 2;
+    align-self: center;
+    width: auto;
+    height: 300px;
+    margin: 18px 0 18px;
+  }
+
+  .twister {
+    height: 320px;
+    margin: 12px 0 0;
+    align-self: flex-start;
+    margin-left: -22px;
+  }
+}
+
+/* ---------- Words first on phones (the live pillars 1 and 2) ---------- */
+
+/* The headline and text come first, then the video or picture, then the
+   button, so people know what they're looking at before the proof. */
+@media (max-width: 860px) {
+  .wordsFirst {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .wordsFirst > .copy {
+    display: contents;
+  }
+
+  .wordsFirst .label {
+    order: 1;
+  }
+
+  .wordsFirst .title {
+    order: 2;
+  }
+
+  .wordsFirst .text {
+    order: 3;
+  }
+
+  .wordsFirst > :not(.copy) {
+    order: 4;
+    margin-top: 24px;
+  }
+
+  .wordsFirst .cta {
+    order: 5;
+  }
+
+  /* Square, so the headline and the video fit on one screen */
+  .wordsFirst .video {
+    aspect-ratio: 1;
+  }
+}

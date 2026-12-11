@@ -1,0 +1,10 @@
+.frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1004 / 928;
+}
+
+.frame img {
+  object-fit: cover;
+  object-position: top;
+}

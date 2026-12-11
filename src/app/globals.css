@@ -1,0 +1,103 @@
+:root {
+  --purple: #ba2ab9;
+  --purple-mid: #d754d6;
+  --purple-light: #ff8bfe;
+  --blush: #ffd9ff;
+  --blue: #008dd4;
+  --green: #00b67a;
+
+  /* New look, from the hero */
+  --coal: #15110d;
+  --bone: #f4efe6;
+  --amber: #f0a51e;
+  --paper: #f9f8f4;
+
+  --sans: var(--font-poppins), Helvetica, sans-serif;
+  --display: var(--font-oswald), Helvetica, sans-serif;
+  --script: var(--font-palace), sans-serif;
+
+  /* Page grid: --row is the outer gutter, --col the padding inside each column */
+  --row: 10px;
+  --col: 25px;
+}
+
+@media (max-width: 1170px) {
+  :root {
+    --col: 35px;
+  }
+}
+
+@media (max-width: 770px) {
+  :root {
+    --row: 5px;
+    --col: 10px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #000;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.42857;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+}
+
+b {
+  font-weight: 600;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Some artwork bleeds past the page edge, so trim it here */
+main {
+  overflow-x: clip;
+}
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 var(--row);
+}
+
+/* Shared headline styles */
+.headline {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.headlineLight {
+  font-weight: 400;
+  line-height: 1;
+}
+
+.scriptLabel {
+  color: var(--purple);
+  font-family: var(--script);
+  font-size: 80px;
+  line-height: 0.8;
+}

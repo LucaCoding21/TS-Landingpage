@@ -1,0 +1,177 @@
+.hero {
+  padding: 36px 0 62px;
+  background: url("/images/backgrounds/hero.jpg") center / cover no-repeat;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.copy {
+  flex: 0 0 58.3333%;
+  padding: 0 var(--col);
+}
+
+/* The photo bleeds left over the copy and off the right edge of the page */
+.art {
+  flex: 0 0 41.6667%;
+  padding: 0 var(--col);
+}
+
+.art img {
+  width: calc(100% + 300px);
+  max-width: none;
+  margin-left: -100px;
+}
+
+.logo {
+  width: 150px;
+}
+
+.script,
+.title {
+  display: block;
+  line-height: 0.8;
+}
+
+.script {
+  margin-top: 30px;
+  color: var(--purple);
+  font-family: var(--script);
+  font-size: 119px;
+}
+
+.title {
+  font-family: var(--display);
+  font-size: 180px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.lead {
+  margin-top: 30px;
+  font-size: 22px;
+}
+
+.mobileBreak {
+  display: none;
+}
+
+.offer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 30px;
+  padding: 20px;
+  border: 1.2px solid #e1b3e0;
+  border-radius: 10px;
+  background: linear-gradient(to bottom, #ffffff66, #ffffffb2);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.offerTitle {
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.offerList {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  list-style: none;
+}
+
+.offerList li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 174px;
+  font-size: 17px;
+  line-height: 24.29px;
+  text-align: center;
+}
+
+.cta {
+  margin-top: 20px;
+}
+
+.note {
+  margin-top: 15px;
+  color: var(--purple);
+  font-family: var(--display);
+  font-size: 25px;
+}
+
+@media (max-width: 1110px) {
+  .row {
+    display: block;
+    text-align: center;
+  }
+
+  .logo,
+  .art img {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .art img {
+    width: 100%;
+    max-width: 500px;
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 770px) {
+  .hero {
+    padding: 23px 0 29.5px;
+  }
+
+  .lead {
+    font-size: 24px;
+  }
+
+  .mobileBreak {
+    display: inline;
+  }
+
+  .art img {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 700px) {
+  .script {
+    font-size: 40px;
+  }
+
+  .title {
+    font-size: 60px;
+  }
+
+  .lead {
+    font-size: 16px;
+  }
+
+  .note {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 500px) {
+  .offer {
+    padding: 15px;
+  }
+
+  .offerTitle {
+    font-size: 16px;
+  }
+
+  .offerList li {
+    width: 100px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+}

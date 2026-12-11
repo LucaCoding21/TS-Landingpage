@@ -1,0 +1,145 @@
+.section {
+  padding: clamp(52px, 5.4vw, 88px) clamp(20px, 4.2vw, 64px) 8px;
+  overflow-x: clip;
+  background: var(--paper);
+  color: var(--coal);
+  font-family: var(--font-barlow), sans-serif;
+}
+
+.section h2 {
+  max-width: 17em;
+  margin: 0 auto;
+  font-size: clamp(34px, 3.8vw, 62px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.stage {
+  position: relative;
+  max-width: 1120px;
+  margin: clamp(32px, 3.2vw, 52px) auto 0;
+}
+
+.video {
+  width: 72%;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 22px 52px rgba(32, 33, 36, 0.2);
+}
+
+.stage ul {
+  list-style: none;
+}
+
+.stage li {
+  position: absolute;
+  width: 232px;
+  padding: 18px 20px 20px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(32, 33, 36, 0.16);
+  font-size: 18px;
+  line-height: 1.35;
+  transition:
+    translate 0.3s ease-out,
+    opacity 0.2s;
+}
+
+.stage b {
+  display: table;
+  margin-bottom: 8px;
+  padding: 0 6px;
+  border-radius: 3px;
+  background: #fde36b;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.stage li:nth-child(1) {
+  top: 7%;
+  left: 0;
+  transform: rotate(-3.4deg);
+}
+
+.stage li:nth-child(2) {
+  top: 26%;
+  right: 0;
+  transform: rotate(2.8deg);
+}
+
+.stage li:nth-child(3) {
+  bottom: 5%;
+  left: 2%;
+  transform: rotate(2.2deg);
+}
+
+/* While the video plays, the notes slide clear of the picture */
+@media (min-width: 1300px) {
+  .stage:has(video[controls]) li {
+    translate: -104px 0;
+  }
+
+  .stage:has(video[controls]) li:nth-child(2) {
+    translate: 84px 0;
+  }
+}
+
+@media (min-width: 1061px) and (max-width: 1299px) {
+  .stage:has(video[controls]) li {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1060px) {
+  .video {
+    width: 100%;
+    max-width: 800px;
+  }
+
+  .stage ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 800px;
+    margin: -18px auto 0;
+    position: relative;
+  }
+
+  .stage li {
+    position: static;
+    width: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .stage ul {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin: -10px 10px 0;
+  }
+
+  .stage li:nth-child(1) {
+    transform: rotate(-1.2deg);
+  }
+
+  .stage li:nth-child(2) {
+    transform: rotate(1deg);
+  }
+
+  .stage li:nth-child(3) {
+    transform: rotate(-0.8deg);
+  }
+}
+
+/* Keeps the play controls clear on tablets and phones */
+@media (max-width: 1060px) {
+  .stage:has(video[controls]) ul {
+    margin-top: 14px;
+  }
+}

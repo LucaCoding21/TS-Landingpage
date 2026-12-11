@@ -1,0 +1,54 @@
+.section {
+  --body: var(--font-barlow), sans-serif;
+  --head: var(--font-barlow), sans-serif;
+  --label-font: var(--font-barlow), sans-serif;
+  --accent: #e09112;
+  --ink: #15110d;
+  --cta: #f0a51e;
+  --cta-text: #15110d;
+  --radius: 4px;
+  --intro-size: clamp(34px, 4.4vw, 60px);
+  --head-size: clamp(32px, 3.5vw, 48px);
+  --label-size: clamp(22px, 2vw, 27px);
+
+  padding: clamp(60px, 6.8vw, 112px) 0;
+  overflow-x: clip;
+  background:
+    radial-gradient(60vw 40vw at 100% 18%, #f0a51e2e, transparent 70%),
+    radial-gradient(50vw 40vw at 0% 56%, #f0a51e24, transparent 70%),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+}
+
+.section h2,
+.section h3 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 2.7vw, 35px);
+}
+
+.intro {
+  max-width: 15em;
+  margin: 0 auto;
+  font-size: var(--intro-size);
+  line-height: 1.14;
+  text-align: center;
+}
+
+.intro em {
+  color: var(--accent);
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.slot {
+  margin-top: clamp(52px, 6.4vw, 104px);
+  scroll-margin-top: 24px;
+}

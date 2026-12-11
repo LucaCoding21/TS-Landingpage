@@ -1,0 +1,16 @@
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--amber);
+}
+
+.stars svg {
+  width: 1.3em;
+  height: 1.3em;
+}
+
+.google {
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+}

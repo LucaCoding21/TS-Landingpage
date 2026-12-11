@@ -1,0 +1,145 @@
+/* The phone hero. Desktop keeps its own (LabHero). */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 4px;
+  background: linear-gradient(#fff4df, var(--paper) 50%);
+  color: var(--coal);
+  font-family: var(--font-barlow), sans-serif;
+  text-align: center;
+}
+
+@media (min-width: 981px) {
+  .hero {
+    display: none;
+  }
+}
+
+/* Small, in the top corner */
+.logo {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  width: 68px;
+}
+
+.body {
+  padding: 88px 24px 0;
+  container-type: inline-size;
+}
+
+.titleBox {
+  container-type: inline-size;
+}
+
+/* Grows to fill the width. 3.97 is how wide the words are, in em. */
+.title {
+  font-family: var(--font-league), sans-serif;
+  font-size: min(150px, 100cqw / 3.97);
+  line-height: 0.84;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* The tagline, offer and note each stay on one line, shrinking to fit */
+.line {
+  margin-top: 22px;
+  font-size: min(24px, 100cqw / 17.9);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Smaller than the tagline, so the two don't compete */
+.offer {
+  margin-top: 14px;
+  font-size: min(15px, (100cqw - 16px) / 16.7);
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.offer span {
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--amber);
+}
+
+/* Quieter than the lines above it */
+.lead {
+  margin-top: 22px;
+  color: #15110db3;
+  font-size: 16px;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+/* A white card around the three benefits */
+.box {
+  margin-top: 36px;
+  padding: 16px 10px 18px;
+  border: 1px solid #15110d1a;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px #15110d0d;
+}
+
+.boxTitle {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.icons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+  list-style: none;
+}
+
+.icons li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+/* Amber lines, drawn on a 24px grid in currentColor */
+.icon {
+  display: grid;
+  place-items: center;
+  color: #e09112;
+}
+
+.icon svg {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.cta {
+  width: 100%;
+  margin-top: 36px;
+  padding: 17px 20px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--amber);
+  color: var(--coal);
+  font: 700 19px/1.2 var(--font-barlow), sans-serif;
+  cursor: pointer;
+}
+
+.note {
+  margin-top: 12px;
+  font-size: min(14px, 100cqw / 21.8);
+  white-space: nowrap;
+}

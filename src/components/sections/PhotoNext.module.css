@@ -1,0 +1,75 @@
+.section {
+  padding: clamp(48px, 4.6vw, 80px) 0 28px;
+  background: var(--coal);
+  color: var(--bone);
+  font-family: var(--font-barlow), sans-serif;
+}
+
+.section h2 {
+  padding: 0 clamp(20px, 4.2vw, 64px);
+  font-family: var(--font-league), sans-serif;
+  font-size: clamp(58px, 7.6vw, 140px);
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: clamp(20px, 2.2vw, 36px);
+  list-style: none;
+}
+
+.grid li {
+  position: relative;
+}
+
+.grid li > p {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 9px;
+  background: var(--coal);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.grid .next {
+  container-type: size;
+  background: var(--amber);
+  color: var(--coal);
+}
+
+.next div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 7cqw;
+}
+
+.next h3 {
+  font-family: var(--font-league), sans-serif;
+  font-size: 29cqw;
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+
+.next button {
+  width: 100%;
+  padding: 5cqw 2cqw;
+  font-size: max(15px, 7cqw);
+}
+
+.note {
+  padding: 16px clamp(20px, 4.2vw, 64px) 0;
+  font-size: 16px;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+}

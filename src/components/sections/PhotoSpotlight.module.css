@@ -1,0 +1,89 @@
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  gap: clamp(28px, 3.6vw, 64px);
+  align-items: center;
+  padding: clamp(36px, 4.2vw, 64px);
+  background: var(--bone);
+  color: var(--coal);
+  font-family: var(--font-barlow), sans-serif;
+}
+
+.big > * {
+  animation: show 0.25s ease-out;
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+
+.side h2 {
+  font-family: var(--font-league), sans-serif;
+  font-size: clamp(72px, 8.6vw, 160px);
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+
+.name {
+  margin-top: 14px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+  list-style: none;
+}
+
+.thumbs button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.thumbs button:hover,
+.thumbs button:focus-visible {
+  outline: 3px solid var(--coal);
+}
+
+.thumbs button[aria-pressed="true"] {
+  outline: 4px solid var(--amber);
+}
+
+.action {
+  margin-top: 26px;
+}
+
+.action button {
+  width: 100%;
+}
+
+.action p {
+  margin-top: 10px;
+  font-size: 16px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .section {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 0 0 36px;
+  }
+
+  .side {
+    padding: 0 20px;
+  }
+
+  .name {
+    margin-top: 10px;
+  }
+}

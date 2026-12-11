@@ -1,0 +1,28 @@
+.frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* The still frame sits underneath, the video on top */
+.frame img,
+.frame video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Hidden until it's actually playing, so you never see it load */
+.frame video {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.frame .playing {
+  opacity: 1;
+}

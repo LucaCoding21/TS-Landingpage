@@ -135,7 +135,7 @@ export const headlines: Record<
   /* The three ways of explaining the offer that William is choosing between */
   named: {
     name: "Offer line",
-    words: ["Burnaby", "40+"],
+    words: ["Burnaby", "35+"],
     stack: 2.62,
     row: 4,
     line: "From stiff and achy to strong and mobile",

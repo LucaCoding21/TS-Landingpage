@@ -15,13 +15,8 @@ export default function Clip({
     <LazyVideo
       file={`/videos/${name}`}
       phoneFile={small ? `/videos/${name}-sm` : undefined}
-      style={{
-        display: "block",
-        width: "100%",
-        height: "100%",
-        objectFit: "cover",
-        objectPosition: focus,
-      }}
+      still={`/videos/${name}${small ? "-sm" : ""}.jpg`}
+      focus={focus}
     />
   );
 }

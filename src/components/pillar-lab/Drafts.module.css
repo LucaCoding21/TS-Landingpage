@@ -734,6 +734,7 @@
 
   .wordsFirst > :not(.copy) {
     order: 4;
+    align-self: stretch;
     margin-top: 24px;
   }
 

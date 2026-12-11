@@ -28,8 +28,6 @@
   place-items: center;
   width: clamp(50px, 8.5%, 96px);
   aspect-ratio: 1;
-  /* Low enough to miss the writing on his shirt */
-  margin-top: 32%;
   border-radius: 50%;
   background: var(--amber);
   color: var(--coal);

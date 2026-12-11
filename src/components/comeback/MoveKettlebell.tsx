@@ -9,7 +9,7 @@ export default function MoveKettlebell() {
   return (
     <div className={`${styles.row} ${styles.flip} ${styles.wordsFirst}`}>
       <div className={`${body.box} ${body.bold}`}>
-        <b aria-hidden="true">40+</b>
+        <b aria-hidden="true">35+</b>
         <div className={body.frame}>
           <Image
             className={body.person}

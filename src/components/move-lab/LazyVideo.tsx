@@ -1,32 +1,38 @@
 "use client";
 
-import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import styles from "./LazyVideo.module.css";
 
 const phone = "(max-width: 860px)";
 
-/* A silent clip that only downloads once it comes near the screen, and only
-   plays while it's on it. Phones get the smaller copy when there is one.
-   `file` and `phoneFile` are paths without the extension; each has a .mp4
-   and a .jpg of its first frame. */
+/* A silent clip that shows its still frame right away, only downloads the
+   video once it comes near the screen, and only plays while it's on it.
+   The video fades in over the still once it's playing, so there's never a
+   blank or half-loaded flash. Phones get the smaller copy when there is
+   one. `file` and `phoneFile` are paths without the extension. */
 export default function LazyVideo({
   file,
   phoneFile,
-  poster,
+  still,
+  eagerStill = false,
+  focus = "50% 50%",
   active = true,
   onEnded,
-  style,
 }: {
   file: string;
   phoneFile?: string;
-  /* Shown right away instead of waiting until the clip is near */
-  poster?: string;
+  /* The first frame, shown until the video plays */
+  still: string;
+  /* Load the still right away, for clips that slide in from the side */
+  eagerStill?: boolean;
+  focus?: string;
   active?: boolean;
   /* Plays once and calls this, instead of looping */
   onEnded?: () => void;
-  style?: CSSProperties;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [chosen, setChosen] = useState<string | null>(null);
+  const [playing, setPlaying] = useState(false);
 
   /* Picks the file once the clip is within a screen's reach */
   useEffect(() => {
@@ -66,17 +72,28 @@ export default function LazyVideo({
   }, [active, chosen]);
 
   return (
-    <video
-      ref={ref}
-      src={chosen ? `${chosen}.mp4` : undefined}
-      poster={poster ?? (chosen ? `${chosen}.jpg` : undefined)}
-      muted
-      loop={!onEnded}
-      playsInline
-      preload="none"
-      aria-hidden="true"
-      onEnded={onEnded}
-      style={style}
-    />
+    <span className={styles.frame}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={still}
+        alt=""
+        loading={eagerStill ? "eager" : "lazy"}
+        decoding="async"
+        style={{ objectPosition: focus }}
+      />
+      <video
+        ref={ref}
+        className={playing ? styles.playing : undefined}
+        src={chosen ? `${chosen}.mp4` : undefined}
+        muted
+        loop={!onEnded}
+        playsInline
+        preload="none"
+        aria-hidden="true"
+        onPlaying={() => setPlaying(true)}
+        onEnded={onEnded}
+        style={{ objectPosition: focus }}
+      />
+    </span>
   );
 }
